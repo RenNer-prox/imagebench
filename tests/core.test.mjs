@@ -78,3 +78,5 @@ test('service worker falls back to the cached page when offline',async()=>{const
 test('common resize presets set fit-within dimensions',()=>{assert.match(html,/id=\"preset\"/);for(const preset of ['avatar','square','hd','qhd','portrait','story','4k'])assert.ok(js.includes(`${preset}:`)||js.includes(`'${preset}':`));assert.match(js,/maxWidth/);assert.match(js,/maxHeight/)});
 
 test('batch byte limit is enforced in addition to file count',()=>{assert.match(js,/MAX_BATCH_BYTES=500\*1024\*1024/);assert.match(js,/totalBytes\+file\.size>MAX_BATCH_BYTES/);assert.match(html,/500 MB total/)});
+
+test('common image extensions are accepted when MIME metadata is missing',()=>{assert.match(js,/jpe\?g\|png\|webp\|gif\|avif\|svg\|bmp/);assert.match(js,/file\.type\|\|''/)});

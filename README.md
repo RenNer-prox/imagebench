@@ -40,7 +40,7 @@ Images are decoded and processed with browser APIs on your device. No image data
 ## Limitations
 
 - Animated GIF preservation is intentionally conservative; conversion through canvas is a still-frame operation.
-- SVG, AVIF, and other input formats depend on browser decoder support.
+- SVG, AVIF, BMP, and other input formats depend on browser decoder support.
 - EXIF metadata is not copied into canvas exports.
 - Output is capped at 50 megapixels and 12,000 pixels per side to protect browser memory.
 - Very large source images may still be limited by available device memory.
