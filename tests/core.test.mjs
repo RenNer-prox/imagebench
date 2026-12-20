@@ -42,6 +42,7 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  els.clearBtn.listeners.click();assert.equal(els.workspace.hidden,true);assert.match(els.queue.innerHTML,/Your images will appear here/);
  els.fileInput.listeners.change({target:{files:[{name:'anim.gif',size:5000,type:'image/gif'}],value:'gif'}});await new Promise(resolve=>setTimeout(resolve,0));await els.processBtn.listeners.click();assert.ok(els.queue.innerHTML.includes('anim.gif'));assert.match(els.queue.innerHTML,/Animated GIF kept unchanged/);
  els.clearBtn.listeners.click();els.fileInput.listeners.change({target:{files:[{name:'huge.png',size:41*1024*1024,type:'image/png'}],value:'big'}});assert.match(els.toast.textContent,/over the 40 MB limit/);
+ const many=Array.from({length:101},(_,i)=>({name:`batch-${i}.png`,size:500,type:'image/png'}));els.fileInput.listeners.change({target:{files:many,value:'many'}});await new Promise(resolve=>setTimeout(resolve,0));assert.equal(els.fileCount.textContent,100);assert.match(els.toast.textContent,/Maximum of 100 images per batch/);
 });
 
 test('upload and settings markup uses valid accessible labels',()=>{assert.match(html,/role=\"region\"/);assert.doesNotMatch(html,/<label class=\"field-label quality-label\"><label/);assert.match(html,/aria-label=\"Choose image files\"/)});
