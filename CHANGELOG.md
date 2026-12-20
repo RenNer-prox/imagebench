@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 — 2026-12-19
+
+- Wrap per-image action buttons on narrow screens to prevent horizontal overflow.
+- Remove a redundant system-font fallback.
+
+
 ## 1.0.3 — 2026-12-19
 
 - Guard asynchronous preview loading against queue removal/clear races and release late object URLs safely.

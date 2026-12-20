@@ -86,3 +86,5 @@ test('common image extensions are accepted when MIME metadata is missing',()=>{a
 test('app uses CSS classes rather than inline style mutations',async()=>{const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.doesNotMatch(js,/\.style\./);assert.match(css,/dropzone\.busy/);assert.match(css,/input:disabled/)});
 
 test('iOS viewport uses safe-area-aware layout',async()=>{assert.match(html,/viewport-fit=cover/);const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.match(css,/safe-area-inset-top/);assert.match(css,/safe-area-inset-bottom/)});
+
+test('file actions wrap on narrow screens without duplicate font fallbacks',async()=>{const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.match(css,/file-actions\{display:flex;flex-wrap:wrap/);assert.doesNotMatch(css,/sans-serif,sans-serif/)});
