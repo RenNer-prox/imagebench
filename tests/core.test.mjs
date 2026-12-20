@@ -53,3 +53,5 @@ test('theme colors meet WCAG AA contrast for normal text',()=>{const colors={'da
 test('PWA includes a real PNG home-screen icon',async()=>{const png=await readFile(new URL('../apple-touch-icon.png',import.meta.url));assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10]);const manifest=JSON.parse(await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8'));assert.ok(manifest.icons.some(i=>i.src==='apple-touch-icon.png'&&i.sizes==='180x180'));});
 
 test('iOS home-screen metadata is present',()=>{assert.match(html,/apple-mobile-web-app-capable/);assert.match(html,/apple-mobile-web-app-title/);assert.match(html,/apple-touch-icon/)});
+
+test('batch progress has a polite live status region',()=>{assert.match(html,/id=\"queueStatus\" class=\"queue-status\" role=\"status\" aria-live=\"polite\"/)});
