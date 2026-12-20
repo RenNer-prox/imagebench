@@ -23,7 +23,7 @@ npm test
 
 ## Privacy
 
-Images are decoded and processed with browser APIs on your device. No image data is transmitted. Theme preference is stored locally in browser storage. Animated GIFs are kept unchanged when the preserve-animation option is enabled and PNG is selected; browser canvas conversion otherwise exports a still frame. Browser support determines which input formats can be decoded.
+Images are decoded and processed with browser APIs on your device. No image data is transmitted and the app makes no third-party network requests. Theme preference is stored locally in browser storage. Animated GIFs are kept unchanged when the preserve-animation option is enabled and PNG is selected; browser canvas conversion otherwise exports a still frame. Browser support determines which input formats can be decoded.
 
 ## Limitations
 
