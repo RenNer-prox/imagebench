@@ -22,5 +22,6 @@ $('format').addEventListener('change',syncSettings);$('resizeToggle').addEventLi
 $('zipBtn').addEventListener('click',async()=>{const ready=state.files.filter(f=>f.result);if(!ready.length)return;try{const blob=await makeZip(ready),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='imagebench-export.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast(`${ready.length} images packed into ZIP`)}catch(e){toast('ZIP export failed: '+e.message)}});
 $('processBtn').addEventListener('click',async()=>{if(state.busy)return;state.busy=true;render();for(const f of state.files){await processOne(f)}state.busy=false;render();const ready=state.files.filter(f=>f.result).length;toast(`${ready} of ${state.files.length} images processed`)});
 $('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');try{localStorage.setItem('ib-theme',document.body.classList.contains('light')?'light':'dark')}catch{}});try{if(localStorage.getItem('ib-theme')==='light')document.body.classList.add('light')}catch{}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 })();

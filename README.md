@@ -11,12 +11,13 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 - Per-image preview, size-savings report, status, and download
 - One-click ZIP export for the processed batch with duplicate-safe filenames
 - Dark and light themes
+- Installable PWA with offline shell caching
 - Responsive layout and keyboard-accessible upload area
 - No account, server, or image-processing API
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve this directory with any static web server. Tests require Node.js 20+:
+Open `index.html` in a modern browser, or serve this directory with any static web server. Offline support and installation require HTTPS (GitHub Pages provides this) or localhost. Tests require Node.js 20+:
 
 ```sh
 npm test
