@@ -45,3 +45,5 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
 });
 
 test('upload and settings markup uses valid accessible labels',()=>{assert.match(html,/role=\"region\"/);assert.doesNotMatch(html,/<label class=\"field-label quality-label\"><label/);assert.match(html,/aria-label=\"Choose image files\"/)});
+
+test('document applies a restrictive same-origin content security policy',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/img-src \'self\' blob:/);assert.match(html,/object-src \'none\'/);assert.match(html,/referrer/)});
