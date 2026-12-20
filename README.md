@@ -10,7 +10,7 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 - Export to WebP, JPEG, or PNG
 - Quality control for lossy formats
 - Maximum dimensions with optional aspect-ratio preservation
-- Per-image preview, size-savings report, status, and download
+- Per-image original/result preview toggle, size-savings report, status, and download
 - One-click ZIP export for the processed batch with duplicate-safe filenames
 - Dark and light themes
 - Installable PWA with offline shell caching
