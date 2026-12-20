@@ -1,5 +1,7 @@
 # ImageBench
 
+**Live app:** https://renner-prox.github.io/imagebench/
+
 A fast, private image workshop that runs entirely in your browser. Resize, compress, and convert images without uploading them anywhere.
 
 ## Features
