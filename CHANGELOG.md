@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 — 2026-12-19
+
+- Cap total processed output at 500 MB to protect browser memory when converting large batches.
+- Clarify separate input and output batch limits in the UI and documentation.
+
+
 ## 1.0.4 — 2026-12-19
 
 - Wrap per-image action buttons on narrow screens to prevent horizontal overflow.
