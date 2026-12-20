@@ -22,8 +22,8 @@ test('ZIP filenames are safe and UTF-8 flagged',async()=>{const start=js.indexOf
 test('browser flow accepts a file, processes it, and enables ZIP export',async()=>{
  const ids=['toast','workspace','fileCount','queueStatus','zipBtn','queue','processBtn','clearBtn','browseBtn','dropzone','fileInput','quality','qualityValue','format','preset','resizeToggle','maxWidth','maxHeight','aspectToggle','gifToggle','themeBtn'];
  class El{constructor(id){this.id=id;this.listeners={};this.style={};this.classList={add(){},remove(){},toggle(){}};this.value=id==='format'?'image/webp':id==='quality'?'82':id==='maxWidth'||id==='maxHeight'?'1920':'';this.checked=id==='resizeToggle'||id==='aspectToggle'||id==='gifToggle';this.hidden=false;this.disabled=false;this.innerHTML='';this.textContent='';this.dataset={}}addEventListener(k,fn){this.listeners[k]=this.listeners[k]?[].concat(this.listeners[k],fn):fn}click(){this.clicked=true}append(){}remove(){}}
- const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));let uid=0,exportArgs=null;const activeUrls=new Set();
- const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime,quality){exportArgs={width:this.width,height:this.height,mime,quality};cb(new Blob(['x'.repeat(100)],{type:mime}))}};return new El(tag)}};
+ const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));let uid=0,exportArgs=null;const activeUrls=new Set(),anchors=[];
+ const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime,quality){exportArgs={width:this.width,height:this.height,mime,quality};cb(new Blob(['x'.repeat(100)],{type:mime}))}};const el=new El(tag);if(tag==='a')anchors.push(el);return el}};
  class Img{constructor(){this.naturalWidth=800;this.naturalHeight=600}set src(v){this._src=v;queueMicrotask(()=>this.onload&&this.onload())}get src(){return this._src}}
  const windowListeners={};const context={window:{addEventListener:(n,fn)=>windowListeners[n]=fn},document,Image:Img,Blob,TextEncoder,Uint8Array,DataView,URL:{createObjectURL:()=>{const url=`blob:${++uid}`;activeUrls.add(url);return url},revokeObjectURL:url=>activeUrls.delete(url)},crypto:{randomUUID:()=>`id-${++uid}`},navigator:{},location:{protocol:'https:'},localStorage:{getItem:()=>null,setItem(){}},setTimeout:fn=>{fn();return 1},clearTimeout:()=>{},console};
  vm.runInNewContext(js,context);
@@ -38,7 +38,7 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  els.maxWidth.value='400';await els.processBtn.listeners.click();assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.equal(els.zipBtn.disabled,false);
  assert.equal(els.zipBtn.disabled,false);
  await els.zipBtn.listeners.click();
- assert.match(els.toast.textContent,/packed into ZIP/);
+ assert.match(els.toast.textContent,/packed into ZIP/);const saveCard={dataset:{id:'id-1'}};const saveButton={dataset:{action:'download'},closest:sel=>sel==='[data-id]'?saveCard:null};els.queue.listeners.click({target:{closest:sel=>sel==='button[data-action]'?saveButton:null}});assert.equal(anchors.at(-1).download,'sample.webp');assert.equal(anchors.at(-1).clicked,true);assert.match(els.queue.innerHTML,/Downloaded/);
  els.format.value='image/png';els.format.listeners.change();assert.equal(els.quality.disabled,true);
  els.resizeToggle.checked=false;els.resizeToggle.listeners.change();assert.equal(els.preset.value,'custom');assert.equal(els.maxWidth.disabled,true);assert.equal(els.aspectToggle.disabled,true);
  els.clearBtn.listeners.click();assert.equal(els.workspace.hidden,true);assert.match(els.queue.innerHTML,/Your images will appear here/);
