@@ -22,8 +22,8 @@ test('ZIP filenames are safe and UTF-8 flagged',async()=>{const start=js.indexOf
 test('browser flow accepts a file, processes it, and enables ZIP export',async()=>{
  const ids=['toast','workspace','fileCount','queueStatus','zipBtn','queue','processBtn','clearBtn','browseBtn','dropzone','fileInput','quality','qualityValue','format','resizeToggle','maxWidth','maxHeight','aspectToggle','gifToggle','themeBtn'];
  class El{constructor(id){this.id=id;this.listeners={};this.style={};this.classList={add(){},remove(){},toggle(){}};this.value=id==='format'?'image/webp':id==='quality'?'82':id==='maxWidth'||id==='maxHeight'?'1920':'';this.checked=id==='resizeToggle'||id==='aspectToggle'||id==='gifToggle';this.hidden=false;this.disabled=false;this.innerHTML='';this.textContent='';this.dataset={}}addEventListener(k,fn){this.listeners[k]=fn}click(){this.clicked=true}append(){}remove(){}}
- const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));const urls=[];let uid=0;
- const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime){cb(new Blob(['x'.repeat(100)],{type:mime}))}};return new El(tag)}};
+ const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));let uid=0,exportArgs=null;
+ const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime,quality){exportArgs={width:this.width,height:this.height,mime,quality};cb(new Blob(['x'.repeat(100)],{type:mime}))}};return new El(tag)}};
  class Img{constructor(){this.naturalWidth=800;this.naturalHeight=600}set src(v){this._src=v;queueMicrotask(()=>this.onload&&this.onload())}get src(){return this._src}}
  const context={document,Image:Img,Blob,TextEncoder,Uint8Array,DataView,URL:{createObjectURL:()=>`blob:${++uid}`,revokeObjectURL(){}},crypto:{randomUUID:()=>`id-${++uid}`},navigator:{},location:{protocol:'https:'},localStorage:{getItem:()=>null,setItem(){}},setTimeout:()=>1,clearTimeout:()=>{},console};
  vm.runInNewContext(js,context);
@@ -31,8 +31,8 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  els.fileInput.listeners.change({target:{files:[file],value:'chosen'}});
  await new Promise(resolve=>setTimeout(resolve,0));
  assert.ok(els.queue.innerHTML.includes('sample.jpg'));
- await els.processBtn.listeners.click();
- assert.ok(els.queue.innerHTML.includes('sample.webp'));
+ els.maxWidth.value='400';els.maxHeight.value='400';await els.processBtn.listeners.click();
+ assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.ok(els.queue.innerHTML.includes('400 × 300'));assert.deepEqual(exportArgs,{width:400,height:300,mime:'image/webp',quality:0.82});
  assert.ok(els.queue.innerHTML.includes('sample.webp'));
  assert.equal(els.zipBtn.disabled,false);
  await els.zipBtn.listeners.click();
