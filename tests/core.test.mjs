@@ -30,11 +30,11 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  const file={name:'sample.jpg',size:5000,type:'image/jpeg'};
  els.fileInput.listeners.change({target:{files:[file],value:'chosen'}});
  await new Promise(resolve=>setTimeout(resolve,0));
- assert.ok(els.queue.innerHTML.includes('sample.jpg'));
+ assert.ok(els.queue.innerHTML.includes('sample.jpg'));const originalPreview=els.queue.innerHTML.match(/class=\"thumb\" src=\"([^\"]+)/)[1];
  els.maxWidth.value='400';els.maxHeight.value='400';const processing=els.processBtn.listeners.click();assert.equal(els.format.disabled,true);assert.equal(els.fileInput.disabled,true);await processing;assert.equal(els.format.disabled,false);
  assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.ok(els.queue.innerHTML.includes('400 × 300'));assert.match(els.queueStatus.textContent,/98\.0% saved/);assert.deepEqual(exportArgs,{width:400,height:300,mime:'image/webp',quality:0.82});
  assert.ok(els.queue.innerHTML.includes('sample.webp'));
- els.maxWidth.value='0';els.resizeToggle.checked=true;els.resizeToggle.listeners.change();await els.processBtn.listeners.click();assert.match(els.queue.innerHTML,/Enter valid positive dimensions/);assert.equal(els.zipBtn.disabled,true);
+ els.maxWidth.value='0';els.resizeToggle.checked=true;els.resizeToggle.listeners.change();await els.processBtn.listeners.click();assert.match(els.queue.innerHTML,/Enter valid positive dimensions/);assert.equal(els.zipBtn.disabled,true);assert.equal(els.queue.innerHTML.match(/class=\"thumb\" src=\"([^\"]+)/)[1],originalPreview);
  els.maxWidth.value='400';await els.processBtn.listeners.click();assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.equal(els.zipBtn.disabled,false);
  assert.equal(els.zipBtn.disabled,false);
  await els.zipBtn.listeners.click();
