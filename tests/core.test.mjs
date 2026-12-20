@@ -89,4 +89,6 @@ test('iOS viewport uses safe-area-aware layout',async()=>{assert.match(html,/vie
 
 test('file actions wrap on narrow screens without duplicate font fallbacks',async()=>{const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.match(css,/file-actions\{display:flex;flex-wrap:wrap/);assert.doesNotMatch(css,/sans-serif,sans-serif/)});
 
-test('total processed output is capped to protect browser memory',()=>{assert.match(js,/MAX_OUTPUT_BYTES=500\*1024\*1024/);assert.match(js,/existingBytes\+blob\.size>MAX_OUTPUT_BYTES/);assert.match(html,/500 MB output total/)});
+test('total processed output is capped to protect browser memory',()=>{assert.match(js,/MAX_OUTPUT_BYTES=500\*1024\*1024/);assert.match(js,/currentOutputBytes\(f\)\+blob\.size>MAX_OUTPUT_BYTES/);assert.match(html,/500 MB output total/)});
+
+test('preserved GIFs are included in the aggregate output cap',()=>{const i=js.indexOf('currentOutputBytes(f)+f.file.size');assert.ok(i>0);assert.ok(js.indexOf('MAX_OUTPUT_BYTES',i)>i)});
