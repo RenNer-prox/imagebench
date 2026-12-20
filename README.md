@@ -9,7 +9,8 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 - Batch image selection with drag and drop or clipboard paste (up to 100 images, 40 MB each)
 - Export to WebP, JPEG, or PNG
 - Quality control for lossy formats
-- Maximum dimensions with optional aspect-ratio preservation
+- One-click avatar, square, HD, QHD, portrait, story, and 4K fit-within presets
+- Custom maximum dimensions with optional aspect-ratio preservation
 - Per-image original/result preview toggle, size-savings report, status, and download
 - One-click ZIP export for the processed batch with duplicate-safe filenames
 - Dark and light themes
