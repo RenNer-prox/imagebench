@@ -18,3 +18,23 @@ test('output filename changes only the final extension',()=>{const start=js.inde
 test('PWA manifest and offline shell cache all required local assets',async()=>{const manifest=await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8');const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');const data=JSON.parse(manifest);assert.equal(data.display,'standalone');for(const asset of ['./','./index.html','./styles.css','./app.js','./icon.svg','./manifest.webmanifest'])assert.ok(sw.includes(asset),`offline cache missing ${asset}`);assert.match(js,/serviceWorker\.register/)});
 
 test('ZIP filenames are safe and UTF-8 flagged',async()=>{const start=js.indexOf('async function makeZip');const end=js.indexOf('function download',start);const makeZip=vm.runInNewContext(js.slice(start,end)+';makeZip',{Blob,TextEncoder,Uint8Array,DataView});const blob=await makeZip([{name:'../café.png',resultName:'../café.png',result:new Blob(['x'])}]);const bytes=new Uint8Array(await blob.arrayBuffer());const view=new DataView(bytes.buffer);assert.equal(view.getUint16(6,true),0x0800);let central=0;while(central+4<bytes.length&&view.getUint32(central,true)!==0x02014b50)central++;assert.ok(central+10<bytes.length);assert.equal(view.getUint16(central+8,true),0x0800);assert.ok(new TextDecoder().decode(bytes).includes('_café.png'));assert.ok(!new TextDecoder().decode(bytes).includes('../café.png'))});
+
+test('browser flow accepts a file, processes it, and enables ZIP export',async()=>{
+ const ids=['toast','workspace','fileCount','queueStatus','zipBtn','queue','processBtn','clearBtn','browseBtn','dropzone','fileInput','quality','qualityValue','format','resizeToggle','maxWidth','maxHeight','aspectToggle','gifToggle','themeBtn'];
+ class El{constructor(id){this.id=id;this.listeners={};this.style={};this.classList={add(){},remove(){},toggle(){}};this.value=id==='format'?'image/webp':id==='quality'?'82':id==='maxWidth'||id==='maxHeight'?'1920':'';this.checked=id==='resizeToggle'||id==='aspectToggle'||id==='gifToggle';this.hidden=false;this.disabled=false;this.innerHTML='';this.textContent='';this.dataset={}}addEventListener(k,fn){this.listeners[k]=fn}click(){this.clicked=true}append(){}remove(){}}
+ const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));const urls=[];let uid=0;
+ const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime){cb(new Blob(['x'.repeat(100)],{type:mime}))}};return new El(tag)}};
+ class Img{constructor(){this.naturalWidth=800;this.naturalHeight=600}set src(v){this._src=v;queueMicrotask(()=>this.onload&&this.onload())}get src(){return this._src}}
+ const context={document,Image:Img,Blob,TextEncoder,Uint8Array,DataView,URL:{createObjectURL:()=>`blob:${++uid}`,revokeObjectURL(){}},crypto:{randomUUID:()=>`id-${++uid}`},navigator:{},location:{protocol:'https:'},localStorage:{getItem:()=>null,setItem(){}},setTimeout:()=>1,clearTimeout:()=>{},console};
+ vm.runInNewContext(js,context);
+ const file={name:'sample.jpg',size:5000,type:'image/jpeg'};
+ els.fileInput.listeners.change({target:{files:[file],value:'chosen'}});
+ await new Promise(resolve=>setTimeout(resolve,0));
+ assert.ok(els.queue.innerHTML.includes('sample.jpg'));
+ await els.processBtn.listeners.click();
+ assert.ok(els.queue.innerHTML.includes('sample.webp'));
+ assert.ok(els.queue.innerHTML.includes('sample.webp'));
+ assert.equal(els.zipBtn.disabled,false);
+ await els.zipBtn.listeners.click();
+ assert.match(els.toast.textContent,/packed into ZIP/);
+});
