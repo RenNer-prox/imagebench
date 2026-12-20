@@ -25,7 +25,7 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  const els=Object.fromEntries(ids.map(id=>[id,new El(id)]));let uid=0,exportArgs=null;
  const document={getElementById:id=>els[id],body:new El('body'),createElement(tag){if(tag==='canvas')return {width:0,height:0,getContext:()=>({fillRect(){},drawImage(){},set fillStyle(v){}}),toBlob(cb,mime,quality){exportArgs={width:this.width,height:this.height,mime,quality};cb(new Blob(['x'.repeat(100)],{type:mime}))}};return new El(tag)}};
  class Img{constructor(){this.naturalWidth=800;this.naturalHeight=600}set src(v){this._src=v;queueMicrotask(()=>this.onload&&this.onload())}get src(){return this._src}}
- const context={document,Image:Img,Blob,TextEncoder,Uint8Array,DataView,URL:{createObjectURL:()=>`blob:${++uid}`,revokeObjectURL(){}},crypto:{randomUUID:()=>`id-${++uid}`},navigator:{},location:{protocol:'https:'},localStorage:{getItem:()=>null,setItem(){}},setTimeout:()=>1,clearTimeout:()=>{},console};
+ const windowListeners={};const context={window:{addEventListener:(n,fn)=>windowListeners[n]=fn},document,Image:Img,Blob,TextEncoder,Uint8Array,DataView,URL:{createObjectURL:()=>`blob:${++uid}`,revokeObjectURL(){}},crypto:{randomUUID:()=>`id-${++uid}`},navigator:{},location:{protocol:'https:'},localStorage:{getItem:()=>null,setItem(){}},setTimeout:()=>1,clearTimeout:()=>{},console};
  vm.runInNewContext(js,context);
  const file={name:'sample.jpg',size:5000,type:'image/jpeg'};
  els.fileInput.listeners.change({target:{files:[file],value:'chosen'}});
@@ -45,6 +45,7 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  els.fileInput.listeners.change({target:{files:[{name:'anim.gif',size:5000,type:'image/gif'}],value:'gif'}});await new Promise(resolve=>setTimeout(resolve,0));await els.processBtn.listeners.click();assert.ok(els.queue.innerHTML.includes('anim.gif'));assert.match(els.queue.innerHTML,/Animated GIF kept unchanged/);
  els.clearBtn.listeners.click();els.fileInput.listeners.change({target:{files:[{name:'huge.png',size:41*1024*1024,type:'image/png'}],value:'big'}});assert.match(els.toast.textContent,/over the 40 MB limit/);
  const many=Array.from({length:101},(_,i)=>({name:`batch-${i}.png`,size:500,type:'image/png'}));els.fileInput.listeners.change({target:{files:many,value:'many'}});await new Promise(resolve=>setTimeout(resolve,0));assert.equal(els.fileCount.textContent,100);assert.match(els.toast.textContent,/Maximum of 100 images per batch/);
+ els.clearBtn.listeners.click();const pasted={name:'clipboard.png',size:500,type:'image/png'};let prevented=false;windowListeners.paste({clipboardData:{items:[{type:'image/png',getAsFile:()=>pasted}]},preventDefault(){prevented=true}});await new Promise(resolve=>setTimeout(resolve,0));assert.equal(prevented,true);assert.ok(els.queue.innerHTML.includes('clipboard.png'));
 });
 
 test('upload and settings markup uses valid accessible labels',()=>{assert.match(html,/role=\"region\"/);assert.doesNotMatch(html,/<label class=\"field-label quality-label\"><label/);assert.match(html,/aria-label=\"Choose image files\"/)});
