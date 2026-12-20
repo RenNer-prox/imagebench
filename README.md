@@ -15,6 +15,13 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 - Responsive layout and keyboard-accessible upload area
 - No account, server, or image-processing API
 
+## Install on a device
+
+- **iPhone/iPad:** Open the live site in Safari, tap Share, then choose **Add to Home Screen**.
+- **Android/desktop:** Open the live site in a supported browser and use its **Install app** option when offered.
+
+The offline shell is cached after the first successful online visit. Image processing itself stays on-device.
+
 ## Run locally
 
 Open `index.html` in a modern browser, or serve this directory with any static web server. Offline support and installation require HTTPS (GitHub Pages provides this) or localhost. Tests require Node.js 20+:
