@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 — 2026-12-19
+
+- Private in-browser resizing and conversion to WebP, JPEG, and PNG.
+- Quality control, custom dimensions, and common fit-within presets.
+- Batch selection by file picker, drag and drop, or clipboard paste.
+- Original/result preview switching and per-file size-savings reporting.
+- One-click ZIP export with safe, unique UTF-8 filenames.
+- Animated GIF preservation, with optional still-frame conversion.
+- Offline-capable installable PWA, including iOS home-screen metadata.
+- Browser-memory safeguards, accessible controls, and automated regression tests.
