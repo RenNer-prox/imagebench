@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — 2026-12-19
+
+- Cancel the remainder of a pending multi-file selection when the queue is cleared during preview loading.
+- Revoke late object URLs and avoid adding stale files after Clear All.
+
+
 ## 1.0.5 — 2026-12-19
 
 - Cap total processed output at 500 MB to protect browser memory when converting large batches.
