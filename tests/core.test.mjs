@@ -32,7 +32,7 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  await new Promise(resolve=>setTimeout(resolve,0));
  assert.ok(els.queue.innerHTML.includes('sample.jpg'));
  els.maxWidth.value='400';els.maxHeight.value='400';await els.processBtn.listeners.click();
- assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.ok(els.queue.innerHTML.includes('400 × 300'));assert.deepEqual(exportArgs,{width:400,height:300,mime:'image/webp',quality:0.82});
+ assert.ok(els.queue.innerHTML.includes('sample.webp'));assert.ok(els.queue.innerHTML.includes('400 × 300'));assert.match(els.queueStatus.textContent,/98\.0% saved/);assert.deepEqual(exportArgs,{width:400,height:300,mime:'image/webp',quality:0.82});
  assert.ok(els.queue.innerHTML.includes('sample.webp'));
  assert.equal(els.zipBtn.disabled,false);
  await els.zipBtn.listeners.click();
