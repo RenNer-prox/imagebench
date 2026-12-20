@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-19
+
+- Respect iOS safe-area insets in standalone home-screen mode.
+
+
 ## 1.0.0 — 2026-12-19
 
 - Private in-browser resizing and conversion to WebP, JPEG, and PNG.
