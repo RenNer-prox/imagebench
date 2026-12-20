@@ -37,6 +37,9 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  assert.equal(els.zipBtn.disabled,false);
  await els.zipBtn.listeners.click();
  assert.match(els.toast.textContent,/packed into ZIP/);
+ els.format.value='image/png';els.format.listeners.change();assert.equal(els.quality.disabled,true);
+ els.resizeToggle.checked=false;els.resizeToggle.listeners.change();assert.equal(els.maxWidth.disabled,true);assert.equal(els.aspectToggle.disabled,true);
+ els.clearBtn.listeners.click();assert.equal(els.workspace.hidden,true);assert.match(els.queue.innerHTML,/Your images will appear here/);
 });
 
 test('upload and settings markup uses valid accessible labels',()=>{assert.match(html,/role=\"region\"/);assert.doesNotMatch(html,/<label class=\"field-label quality-label\"><label/);assert.match(html,/aria-label=\"Choose image files\"/)});
