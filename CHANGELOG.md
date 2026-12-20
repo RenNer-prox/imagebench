@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-19
+
+- Guard asynchronous preview loading against queue removal/clear races and release late object URLs safely.
+- Disable batch processing until all selected previews finish loading.
+
+
 ## 1.0.2 — 2026-12-19
 
 - Preserve animated GIFs even when the browser provides no MIME type, using the file extension as a fallback.
