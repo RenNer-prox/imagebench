@@ -83,3 +83,5 @@ test('batch byte limit is enforced in addition to file count',()=>{assert.match(
 test('common image extensions are accepted when MIME metadata is missing',()=>{assert.match(js,/jpe\?g\|png\|webp\|gif\|avif\|svg\|bmp/);assert.match(js,/file\.type\|\|''/)});
 
 test('app uses CSS classes rather than inline style mutations',async()=>{const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.doesNotMatch(js,/\.style\./);assert.match(css,/dropzone\.busy/);assert.match(css,/input:disabled/)});
+
+test('iOS viewport uses safe-area-aware layout',async()=>{assert.match(html,/viewport-fit=cover/);const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.match(css,/safe-area-inset-top/);assert.match(css,/safe-area-inset-bottom/)});
