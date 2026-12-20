@@ -38,3 +38,5 @@ test('browser flow accepts a file, processes it, and enables ZIP export',async()
  await els.zipBtn.listeners.click();
  assert.match(els.toast.textContent,/packed into ZIP/);
 });
+
+test('upload and settings markup uses valid accessible labels',()=>{assert.match(html,/role=\"region\"/);assert.doesNotMatch(html,/<label class=\"field-label quality-label\"><label/);assert.match(html,/aria-label=\"Choose image files\"/)});
