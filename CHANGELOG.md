@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-19
+
+- Preserve animated GIFs even when the browser provides no MIME type, using the file extension as a fallback.
+
+
 ## 1.0.1 — 2026-12-19
 
 - Respect iOS safe-area insets in standalone home-screen mode.
