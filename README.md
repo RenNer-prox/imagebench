@@ -6,7 +6,7 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 
 ## Features
 
-- Batch image selection with drag and drop
+- Batch image selection with drag and drop (up to 100 images, 40 MB each)
 - Export to WebP, JPEG, or PNG
 - Quality control for lossy formats
 - Maximum dimensions with optional aspect-ratio preservation

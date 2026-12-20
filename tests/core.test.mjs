@@ -59,3 +59,5 @@ test('batch progress has a polite live status region',()=>{assert.match(html,/id
 test('repository contains the declared MIT license',async()=>{const license=await readFile(new URL('../LICENSE',import.meta.url),'utf8');assert.match(license,/MIT License/);assert.match(license,/Copyright \(c\) 2026/);assert.match(license,/THE SOFTWARE IS PROVIDED \"AS IS\"/)});
 
 test('styles use local system fonts and make no external font requests',async()=>{const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');assert.doesNotMatch(css,/@import|https?:\/\//);assert.match(css,/ui-monospace/);assert.match(css,/system-ui/)});
+
+test('batch input limit is documented and enforced',()=>{assert.match(js,/MAX_FILES=100/);assert.ok(js.includes('Maximum of ${MAX_FILES} images per batch'));assert.match(html,/up to 100 images/)});
