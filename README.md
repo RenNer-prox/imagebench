@@ -1,2 +1,35 @@
-# imagebench
-Private, in-browser image resizing, compression and conversion. No uploads.
+# ImageBench
+
+A fast, private image workshop that runs entirely in your browser. Resize, compress, and convert images without uploading them anywhere.
+
+## Features
+
+- Batch image selection with drag and drop
+- Export to WebP, JPEG, or PNG
+- Quality control for lossy formats
+- Maximum dimensions with optional aspect-ratio preservation
+- Per-image preview, status, and download
+- Dark and light themes
+- Responsive layout and keyboard-accessible upload area
+- No account, server, or image-processing API
+
+## Run locally
+
+Open `index.html` in a modern browser, or serve this directory with any static web server. Tests require Node.js 20+:
+
+```sh
+npm test
+```
+
+## Privacy
+
+Images are decoded and processed with browser APIs on your device. No image data is transmitted. Theme preference is stored locally in browser storage. Animated GIFs are kept unchanged when the preserve-animation option is enabled and PNG is selected; browser canvas conversion otherwise exports a still frame. Browser support determines which input formats can be decoded.
+
+## Limitations
+
+- Animated GIF preservation is intentionally conservative; conversion through canvas is a still-frame operation.
+- SVG, AVIF, and other input formats depend on browser decoder support.
+- EXIF metadata is not copied into canvas exports.
+- Very large images may be limited by available device memory.
+
+MIT License.
