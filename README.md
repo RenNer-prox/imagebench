@@ -16,7 +16,7 @@ A fast, private image workshop that runs entirely in your browser. Resize, compr
 - Dark and light themes
 - Installable PWA with offline shell caching
 - Responsive layout and keyboard-accessible upload area
-- No account, server, or image-processing API
+- No account, uploads, or image-processing backend
 
 ## Install on a device
 
@@ -39,7 +39,7 @@ The batch ZIP packages the exported image files without recompressing them. JPEG
 
 ## Privacy
 
-Images are decoded and processed with browser APIs on your device. No image data is transmitted and the app makes no third-party network requests. Theme preference is stored locally in browser storage. Animated GIFs are kept unchanged when the preserve-animation option is enabled, regardless of the selected output format; turning it off lets browser canvas conversion export a still frame. Browser support determines which input formats can be decoded.
+Images are decoded and processed with browser APIs on your device. No image data is transmitted; only the static app files are served by GitHub Pages. The app makes no third-party network requests. Theme preference is stored locally in browser storage. Animated GIFs are kept unchanged when the preserve-animation option is enabled, regardless of the selected output format; turning it off lets browser canvas conversion export a still frame. Browser support determines which input formats can be decoded.
 
 ## Limitations
 
